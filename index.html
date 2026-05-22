@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trường Đại học Gia Định - Lịch Học</title>
+    <link rel="stylesheet" href="style.css?v=3.2">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="header-left">
+                <div class="logo">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/7/7d/Logo-dai-hoc-gia-dinh_%281%29.webp?utm_source=vi.wikipedia.org&amp;utm_campaign=index&amp;utm_content=original"
+                        alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                        class="logo-img">
+                    <div class="logo-fallback" style="display: none;">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <span class="logo-text">TRƯỜNG ĐẠI HỌC GIA ĐỊNH</span>
+                </div>
+            </div>
+            <div class="header-center">
+                <div class="search-bar">
+                    <input type="text" placeholder="Tìm kiếm...">
+                    <i class="fa fa-search"></i>
+                </div>
+            </div>
+            <div class="header-right">
+                <a href="#" class="nav-item"><i class="fa fa-home"></i> Trang chủ</a>
+                <a href="#" class="nav-item news">
+                    <div style="position: relative; display: flex; align-items: center;">
+                        <i class="fa-regular fa-bell" style="font-size: 16px;"></i>
+                        <span class="badge">112</span>
+                    </div>
+                    <span>Tin tức</span>
+                </a>
+                <div class="user-profile">
+                    <i class="fa-regular fa-circle-user avatar"></i>
+                    <span class="username">Ví Hoàng Anh Tú</span>
+                    <i class="fa fa-caret-down"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="layout">
+        <aside class="sidebar">
+            <ul class="menu">
+                <li class="active"><a href="#"><i class="fa fa-home"></i> TRANG CHỦ</a></li>
+                <li><a href="#"><i class="fa fa-desktop"></i> THÔNG TIN SINH VIÊN <i
+                            class="fa fa-chevron-down arrow"></i></a></li>
+                <li><a href="#"><i class="fa fa-graduation-cap"></i> HỌC TẬP <i
+                            class="fa fa-chevron-down arrow"></i></a></li>
+                <li><a href="#"><i class="fa-brands fa-cc-visa"></i> HỌC PHÍ <i
+                            class="fa fa-chevron-down arrow"></i></a></li>
+                <li><a href="#"><i class="fa-regular fa-square-check"></i> ĐĂNG KÝ HỌC PHẦN <i
+                            class="fa fa-chevron-down arrow"></i></a></li>
+                <li><a href="#"><i class="fa fa-cog"></i> KHÁC <i class="fa fa-chevron-down arrow"></i></a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="schedule-container">
+                <div class="schedule-header">
+                    <h2>Lịch học, lịch thi theo tuần</h2>
+
+                    <div class="filters">
+                        <label class="radio-btn">
+                            <input type="radio" name="type" checked>
+                            <span class="checkmark"></span>
+                            Tất cả
+                        </label>
+                        <label class="radio-btn">
+                            <input type="radio" name="type">
+                            <span class="checkmark"></span>
+                            Lịch học
+                        </label>
+                        <label class="radio-btn">
+                            <input type="radio" name="type">
+                            <span class="checkmark"></span>
+                            Lịch thi
+                        </label>
+
+                        <div class="date-picker" style="position: relative;">
+                            <input type="text" id="dateDisplay" value="25/05/2026" readonly style="cursor: pointer;">
+                            <input type="date" id="dateInput" value="2026-05-25"
+                                style="position: absolute; width: 0; height: 0; opacity: 0; pointer-events: none;">
+                            <button class="date-btn" id="calendarBtn"><i class="fa-regular fa-calendar"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button class="btn btn-blue" id="btnCurrent"><i class="fa fa-calendar-day"></i> Hiện
+                            tại</button>
+                        <button class="btn btn-blue" id="btnPrint"><i class="fa fa-print"></i> In lịch</button>
+                        <button class="btn btn-blue" id="btnPrev">&lt; Trở về</button>
+                        <button class="btn btn-blue" id="btnNext">Tiếp &gt;</button>
+                        <button class="btn btn-blue" id="btnFullscreen"><i class="fa fa-expand"></i></button>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="schedule-table">
+                        <thead>
+                            <tr>
+                                <th>Ca học</th>
+                                <th>Thứ 2<br>25/05/2026</th>
+                                <th>Thứ 3<br>26/05/2026</th>
+                                <th>Thứ 4<br>27/05/2026</th>
+                                <th>Thứ 5<br>28/05/2026</th>
+                                <th>Thứ 6<br>29/05/2026</th>
+                                <th>Thứ 7<br>30/05/2026</th>
+                                <th>Chủ nhật<br>31/05/2026</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="session-col">
+                                    <div class="session-name">Sáng</div>
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>
+                                    <div class="event-card theory">
+                                        <div class="event-title">Công cụ và môi trường phát triển ứng dụng</div>
+                                        <div class="event-details">
+                                            231401 -<br>020100136902<br>
+                                            Tiết: 2 - 5<br>
+                                            Giờ: 07:35 - 11:05<br>
+                                            Phòng: E201<br>
+                                            GV: <span class="teacher">Châu Trần Trúc Ly</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="event-card theory">
+                                        <div class="event-title">Lập trình Python</div>
+                                        <div class="event-details">
+                                            231401 -<br>020100138001<br>
+                                            Tiết: 2 - 5<br>
+                                            Giờ: 07:35 - 11:05<br>
+                                            Phòng: E205<br>
+                                            GV: <span class="teacher">Lý Quang Vinh</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr>
+                                <td class="session-col">
+                                    <div class="session-name">Chiều</div>
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td>
+                                    <div class="event-card theory">
+                                        <div class="event-title">Công nghệ phần mềm</div>
+                                        <div class="event-details">
+                                            231521 -<br>020100128703<br>
+                                            Tiết: 8 - 11<br>
+                                            Giờ: 13:15 - 16:45<br>
+                                            Phòng: E204<br>
+                                            GV: <span class="teacher">Tạ Chí Qui Nhơn</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="event-card theory">
+                                        <div class="event-title">Phong cách làm việc chuyên nghiệp</div>
+                                        <div class="event-details">
+                                            231221 -<br>020100113901<br>
+                                            Tiết: 8 - 11<br>
+                                            Giờ: 13:15 - 16:45<br>
+                                            Phòng: B304<br>
+                                            GV: <span class="teacher">Nguyễn Minh Nhựt</span>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td></td>
+                            </tr>
+                            <tr class="empty-session-row">
+                                <td class="session-col">
+                                    <div class="session-name">Tối</div>
+                                </td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="footer-info">
+                    <div class="legend">
+                        <div class="legend-item"><span class="box bg-theory"></span> Lịch học lý thuyết</div>
+                        <div class="legend-item"><span class="box bg-practice"></span> Lịch học thực hành</div>
+                        <div class="legend-item"><span class="box bg-online"></span> Lịch học trực tuyến</div>
+                        <div class="legend-item"><span class="box bg-exam"></span> Lịch thi</div>
+                        <div class="legend-item"><span class="box bg-suspend"></span> Lịch tạm ngưng</div>
+                    </div>
+                    <div class="notes">
+                        <p>- Phòng học bắt đầu bằng ký tự B, C, D, E, F, M được bố trí tại 371 Nguyễn Kiệm, P3, Q.Gò
+                            Vấp, TPHCM.</p>
+                        <p>- Phòng học có mã SB_GDU được bố trí tại Sân bóng Trường Đại học Gia Định</p>
+                        <p>- Phòng học bắt đầu bằng ký tự TT được bố trí tại Địa chỉ: Hẻm 220, Đường Huỳnh Văn Lũy,
+                            Phường Phú Lợi, Tp. Hồ Chí Minh</p>
+                        <p>- Phòng học Vy Sport được bố trí tại: Câu lạc bộ Vysport - Số 424 Phan Văn Trị, Phường 5,
+                            Quận Gò Vấp</p>
+                        <p>- Phòng học Cali PXL được bố trí tại: 464-468,Phan Xích Long, P. Cầu Kiệu, TP.HCM</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
